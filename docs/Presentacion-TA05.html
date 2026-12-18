@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joel Lázaro Gómez y Sam Laarej">
+  <meta name="description" content="Exposición de TA05. Dos herramientas de ASIX para practicar IPv4 y RAID.">
+  <title>Portfolio ASIX · Presentación de TA05</title>
+  <link rel="icon" href="../img/logo.svg">
+  <style>
+    @font-face { font-family: Pixel; src: url("../fonts/PixelASIX.ttf"); font-display: swap }
+    @font-face { font-family: DM; src: url("../fonts/DMSans_400Regular.ttf"); font-display: swap }
+    @font-face { font-family: Space; src: url("../fonts/SpaceGrotesk_700Bold.ttf"); font-weight: 700; font-display: swap }
+    * { box-sizing: border-box }
+    :root { color-scheme: dark; --paper: #fff3da; --sky: #100e20; --amber: #ff9a61; --mint: #78ebda }
+    body { background: #080711; margin: 0; color: var(--paper); min-height: 100svh; display: grid; place-items: center; font-family: DM, sans-serif }
+    main { width: min(100vw, 177.7778svh); aspect-ratio: 16/9; container-type: inline-size; position: relative; background: var(--sky); overflow: hidden }
+    [hidden] { display: none !important }
+    section { position: absolute; inset: 0 0 4.7cqw; display: grid; grid-template-columns: 55% 45%; font-size: 2cqw; line-height: 1.33; color: #e6e2f6 }
+    h1,h2,h3,p,figure { margin: 0 }
+    h1, h2, h3, strong, b { color: var(--paper); line-height: 1.12; font-family: Space,sans-serif; font-weight: 700 }
+    h1 { font: 6.35cqw/1.1 Pixel,monospace; text-shadow: 0 .45cqw #693459 }
+    h2 { font-size: 4.78cqw; letter-spacing: -.05em; text-wrap: balance }
+    h3 { font-size: 2.45cqw; margin-bottom: .48cqw; color: var(--mint) }
+    b { text-wrap: balance; font-size: 2.15cqw; display: block; margin-bottom: .5cqw }
+    .tag { color: var(--amber); text-transform: uppercase; font: bold 1.53cqw/1.2 monospace; letter-spacing: .09em }
+    .ink { padding: 3.2cqw 4.6cqw; display: flex; flex-direction: column; justify-content: space-evenly; gap: 1.6cqw }
+    .ink > *, .cols > div { animation: rise .47s ease-out both }
+    .ink > :nth-child(2) { animation-delay: .08s }
+    .ink > :nth-child(3), .cols > div:nth-child(2) { animation-delay: .17s }
+    .ink > :nth-child(4) { animation-delay: .26s }
+    .ink > :nth-child(5) { animation-delay: .35s }
+    figure { position: relative; overflow: hidden; min-height: 0 }
+    figure img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; animation: focus 1.1s cubic-bezier(.15,.55,.3,1) both }
+    .opening, .wide { grid-template-columns: 100%; grid-template-rows: 34cqw auto }
+    .opening .ink { flex-direction: row; align-items: center; padding: 2.5cqw 4.5cqw; justify-content: space-between }
+    .opening .tag { margin-bottom: 1cqw }
+    .opening p:last-child { font-size: 1.78cqw }
+    .opening figure::after { content: ''; position: absolute; width: 11cqw; height: .16cqw; background: linear-gradient(90deg,transparent,#fff0cf); transform-origin: left center; animation: meteor 3.6s ease-out 1 both }
+    .wide { grid-template-rows: 17cqw auto }
+    .wide h2 { font-size: 4.15cqw }
+    .wide .ink { padding-block: 2.2cqw; gap: 1.1cqw }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: start; font-size: 1.85cqw }
+    strong { font: 3.4cqw/1.4 Pixel,monospace; color: var(--amber); display: block; margin: .2cqw 0 1cqw }
+    .ip { color: var(--mint); font: bold 2.8cqw/1.25 monospace; margin-bottom: .85cqw }
+    .ip button { line-height: 1; background: #143036; color: var(--mint); padding: .6cqw .8cqw; border: .13cqw solid currentColor; border-radius: .4cqw; font: inherit }
+    .ip button:hover { color: var(--sky); background: var(--mint) }
+    .help { color: #bfbad8; font-size: 1.5cqw; margin-top: .6cqw }
+    .array { display: grid; grid-template-columns: repeat(4,1fr); gap: .45cqw; margin-block: 1cqw }
+    .array i { height: 1.05cqw; background: var(--mint); animation: fill .36s .4s both; transform-origin: 0 0 }
+    .array i:nth-child(2) { animation-delay: .53s }
+    .array i:nth-child(3) { animation-delay: .66s }
+    .array i:nth-child(4) { animation-delay: .79s }
+    .array i:last-child, .six i:nth-child(3) { background: var(--amber) }
+    .array + p { font-size: 1.8cqw }
+    .raid span { color: var(--mint) }
+    a { color: var(--amber); font: bold 1.66cqw monospace; text-underline-offset: .26em }
+    a:hover { color: var(--paper) }
+    footer { display: flex; align-items: center; padding: 0 3.9cqw; position: absolute; bottom: 0; width: 100%; height: 4.7cqw; border-top: 1px solid #39344c; gap: 1.2cqw; background: #0c0a19 }
+    footer::before { content: ''; width: var(--done,20%); height: .22cqw; position: absolute; top: -.1cqw; left: 0; background: var(--amber); transition: width .45s }
+    footer img { width: 2.4cqw }
+    output,footer span { font: bold 1.31cqw monospace; color: #c9c4df }
+    output { color: var(--amber); min-width: 6.5cqw; text-align: center }
+    nav { margin-left: auto; display: flex; align-items: center; gap: .65cqw }
+    button { font: bold 1.4cqw DM,sans-serif; background: transparent; padding: .5cqw .9cqw; cursor: pointer; border: 0; color: var(--paper) }
+    nav button { font: bold 2.15cqw/1 monospace }
+    button:disabled { opacity: .31; cursor: default }
+    button:not(:disabled):hover, button:focus-visible { color: var(--amber) }
+    :focus-visible { outline: .18cqw solid var(--mint); outline-offset: .16cqw }
+    @keyframes focus { from { transform: scale(1.055) } }
+    @keyframes rise { from { opacity: 0; transform: translateY(1.5cqw) } }
+    @keyframes fill { from { transform: scaleX(0) } }
+    @keyframes meteor {
+      0% { opacity: 0; transform: translate(51cqw,0) rotate(152deg) }
+      16% { opacity: .85 } 36%,100% { opacity: 0; transform: translate(16cqw,18cqw) rotate(152deg) }
+    }
+    @media (max-aspect-ratio: 5/6) {
+      main { min-height: 100svh; aspect-ratio: auto; overflow: visible }
+      section { position: relative; display: flex; flex-direction: column; font-size: 4.65cqw; padding-bottom: 17cqw }
+      figure, .opening figure { height: 53cqw; order: -1 }
+      .opening figure { height: 82cqw }
+      .opening figure img { object-position: 76% }
+      .wide figure { height: 33cqw }
+      .ink, .wide .ink, .opening .ink { flex-direction: column; align-items: start; padding: 7cqw 6cqw; gap: 5cqw }
+      h1 { font-size: 10cqw; margin-block: 5cqw }
+      h2, .wide h2 { font-size: 8.6cqw }
+      .tag, .help { font-size: 3.7cqw }
+      .cols { grid-template-columns: 1fr; font-size: 4.65cqw }
+      .ip, strong { font-size: 6.8cqw }
+      h3,b { font-size: 5.85cqw }
+      .opening p:last-child, .array+p,a { font-size: 4.6cqw }
+      .array { gap: 1.3cqw; margin-block: 2cqw }
+      .array i { height: 2.8cqw }
+      footer { position: fixed; height: 15cqw; padding-inline: 5cqw; gap: 2cqw }
+      footer img { width: 9cqw }
+      footer span { display: none }
+      nav button { font-size: 8cqw; min-width: 13cqw }
+      footer button, output { font-size: 4cqw }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::after,*::before { animation: none !important; transition: none !important }
+    }
+    @media print {
+      @page { size: 320mm 180mm; margin: 0 }
+      body, main { display: block; width: 100%; height: auto; overflow: visible; print-color-adjust: exact }
+      section,section[hidden] { display: grid !important; position: static; height: 56.25cqw; break-after: page }
+      footer, .help { display: none }
+      * { animation: none !important }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Presentación de TA05">
+    <section class="opening" aria-labelledby="portada">
+      <figure><img src="../img/barcelona.webp" alt="Un gato contempla Barcelona al atardecer" fetchpriority="high"></figure>
+      <header class="ink">
+        <div>
+          <p class="tag">&gt;_ TA05 &nbsp;/&nbsp; ASIX C &nbsp;/&nbsp; Equipo 04</p>
+          <h1 id="portada">Portfolio ASIX</h1>
+        </div>
+        <p><b>Joel Lázaro Gómez y Sam&nbsp;Laarej</b>Institut Tecnològic de Barcelona</p>
+      </header>
+    </section>
+    <section hidden aria-labelledby="html">
+      <div class="ink">
+        <p class="tag">02 &nbsp;/&nbsp; HTML + CSS</p>
+        <h2 id="html">Cinco páginas</h2>
+        <p>La portada y el catálogo enlazan a dos calculadoras. El formulario tiene su propia página.</p>
+        <div><h3>&lt;article&gt; y &lt;aside&gt;</h3><p>Cada proyecto ocupa un artículo. La formación acompaña a la biografía.</p></div>
+        <div><h3>Una columna en móvil</h3><p>A 760 px o menos, el menú se pliega y CSS Grid apila los proyectos.</p></div>
+      </div>
+      <figure><img src="../img/ordenador.webp" alt="Un gato duerme sobre un ordenador"></figure>
+    </section>
+    <section class="wide" hidden aria-labelledby="red">
+      <figure><img src="../img/redes.webp" alt="Cables conectados a un switch"></figure>
+      <div class="ink">
+        <p class="tag">03 &nbsp;/&nbsp; Redes &nbsp;/&nbsp; IPv4</p>
+        <h2 id="red">¿Cuántos equipos caben en la subred?</h2>
+        <div class="cols">
+          <div>
+            <p class="ip">192.168.1.70<button id="prefix" aria-describedby="hint">/26</button></p>
+            <p id="bits">Quedan 6 bits para los equipos. De las 64 direcciones, reservamos una para la red y otra para el broadcast.</p>
+            <p class="help" id="hint">Pulsa el prefijo para comparar /26 y /24.</p>
+          </div>
+          <div aria-live="polite">
+            <strong id="hosts">62 equipos</strong>
+            <p id="range">Desde 192.168.1.65 hasta 192.168.1.126</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wide raid" hidden aria-labelledby="discos">
+      <figure><img src="../img/discos.webp" alt="Discos de almacenamiento"></figure>
+      <div class="ink">
+        <p class="tag">04 &nbsp;/&nbsp; Sistemas &nbsp;/&nbsp; RAID</p>
+        <h2 id="discos">¿Qué cambia de RAID 5 a RAID 6?</h2>
+        <p>Cuatro discos de 2 TB suman 8 TB. El <span>espacio útil</span> depende de la paridad.</p>
+        <div class="cols">
+          <div>
+            <b>RAID 5 &nbsp; / &nbsp; <span>6 TB útiles</span></b>
+            <div class="array" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p>Tolera el fallo de un disco.</p>
+          </div>
+          <div>
+            <b>RAID 6 &nbsp; / &nbsp; <span>4 TB útiles</span></b>
+            <div class="array six" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p>Tolera el fallo de dos discos.</p>
+          </div>
+        </div>
+        <p class="help">El naranja indica la capacidad equivalente de paridad, que se reparte entre los discos.</p>
+      </div>
+    </section>
+    <section hidden aria-labelledby="web">
+      <div class="ink">
+        <p class="tag">05 &nbsp;/&nbsp; JavaScript</p>
+        <h2 id="web">Prueba la web</h2>
+        <div><h3>Tema y movimiento</h3><p>El navegador recuerda el tema y si hemos pausado las animaciones.</p></div>
+        <div><h3>Filtros del catálogo</h3><p>Al pulsar Redes, JavaScript lee <code>data-area</code> y oculta los demás proyectos.</p></div>
+        <div><h3>Formulario de contacto</h3><p>Tras validar los tres campos, podemos copiar el borrador o abrirlo en el correo.</p></div>
+        <a href="../index.html" target="_blank" rel="noopener">Abrir el portfolio ↗</a>
+      </div>
+      <figure><img src="../img/correo.webp" alt="El gato del portfolio en un buzón de Barcelona"></figure>
+    </section>
+    <footer>
+      <img src="../img/logo.svg" alt="">
+      <span>TA05 / ASIX C</span>
+      <nav aria-label="Controles de la presentación">
+        <button id="prev" aria-label="Anterior" title="Anterior (←)">←</button>
+        <output id="count" aria-live="polite">01 / 05</output>
+        <button id="next" aria-label="Siguiente" title="Siguiente (→)">→</button>
+      </nav>
+      <button id="full" title="Pantalla completa (F)">Pantalla completa</button>
+    </footer>
+  </main>
+  <script>
+    const buscar = id => document.getElementById(id);
+    const slides = [...document.querySelectorAll('section')];
+    const anterior = buscar('prev'), siguiente = buscar('next'), pantalla = buscar('full');
+    let actual = 0;
+    function mostrar(indice) {
+      actual = Math.max(0, Math.min(indice, slides.length - 1));
+      slides.forEach((s, i) => { s.hidden = actual !== i; });
+      anterior.disabled = actual === 0;
+      siguiente.disabled = actual === slides.length - 1;
+      buscar('count').textContent = '0' + (actual + 1) + ' / 0' + slides.length;
+      document.querySelector('footer').style.setProperty('--done', 100 * (actual + 1) / slides.length + '%');
+      window.scrollTo(0, 0);
+    }
+    anterior.onclick = () => mostrar(actual - 1);
+    siguiente.onclick = () => mostrar(actual + 1);
+    pantalla.hidden = !document.fullscreenEnabled;
+    pantalla.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        pantalla.textContent = 'Usa F11';
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      pantalla.textContent = document.fullscreenElement ? 'Salir' : 'Pantalla completa';
+    });
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === ' ' && e.target.matches('button,a')) return;
+      if (['ArrowRight','PageDown',' '].includes(e.key)) siguiente.click();
+      else if (['ArrowLeft','PageUp'].includes(e.key)) anterior.click();
+      else if (e.key === 'Home') mostrar(0);
+      else if (e.key === 'End') mostrar(slides.length - 1);
+      else if (e.key.toLowerCase() === 'f' && !pantalla.hidden) pantalla.click();
+      else return;
+      e.preventDefault();
+    });
+    const prefijo = buscar('prefix');
+    prefijo.onclick = () => {
+      const cidr = prefijo.textContent === '/26' ? 24 : 26;
+      const bits = 32 - cidr;
+      const total = 2 ** bits;
+      const red = Math.floor(70 / total) * total;
+      prefijo.textContent = '/' + cidr;
+      buscar('bits').textContent = 'Quedan ' + bits + ' bits para los equipos. De las ' + total +
+        ' direcciones, reservamos una para la red y otra para el broadcast.';
+      buscar('hosts').textContent = (total - 2) + ' equipos';
+      buscar('range').textContent = 'Desde 192.168.1.' + (red + 1) + ' hasta 192.168.1.' + (red + total - 2);
+    };
+    mostrar(0);
+  </script>
+</body>
+</html>
