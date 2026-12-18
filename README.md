@@ -2,13 +2,17 @@
 
 TA05 de Lenguajes de Marcas, ASIX C, curso 2026/27. Institut Tecnològic de Barcelona. Equipo 04, Joel Lázaro Gómez y Sam Laarej.
 
-[Visitar la web](https://joel-lazaro-asix.bushylilac32.chatgpt.site) · [Repositorio en GitHub](https://github.com/ITB2627LazaroJoel/MDSRA5)
+[Visitar la web](https://joel-lazaro-asix.bushylilac32.chatgpt.site) · [Presentación animada](https://joel-lazaro-asix.bushylilac32.chatgpt.site/docs/Presentacion-TA05.html) · [Repositorio en GitHub](https://github.com/ITB2627LazaroJoel/MDSRA5)
 
 La portada reúne dos herramientas de ASIX. Una calcula el rango de una subred IPv4. La otra permite comparar el espacio útil y la tolerancia a fallos en distintos niveles RAID. El catálogo incluye también el propio portfolio como proyecto de desarrollo web.
 
 ## Cómo abrirlo
 
 Descomprime el ZIP y abre `index.html` en un navegador moderno. Puedes usar Live Server en VS Code para trabajar con un servidor local. Los recursos visuales y las tipografías están incluidos. Los cálculos funcionan sin conexión.
+
+## Presentación en clase
+
+Abre [Presentacion-TA05.html](docs/Presentacion-TA05.html) desde la carpeta descomprimida. Usa las flechas para avanzar y retroceder o pulsa F para proyectar a pantalla completa. En la tercera diapositiva, pulsa el prefijo /26 para cambiar a /24 y comparar el número de equipos. La última abre la web en otra pestaña.
 
 ## Organización del proyecto
 
@@ -20,11 +24,13 @@ Descomprime el ZIP y abre `index.html` en un navegador moderno. Puedes usar Live
 | `raid.html` y `js/raid.js` | Capacidad y fallos tolerados en RAID 0, 5 y 6. |
 | `contacto.html` y `js/contacto.js` | Validación de nombre, correo y mensaje. Vista previa y copia del borrador. |
 | `css/style.css` | Estilos comunes, variables de color, Grid, Flexbox y reglas para móviles. |
-| `js/main.js` | Tema claro y oscuro, menú móvil, navegación y filtrado por área. |
+| `js/main.js` | Cambio de tema, pausa, reloj de Barcelona, menú móvil, filtros y barras de resultados. |
 | `img/` y `fonts/` | Logo, iconos, ilustraciones WebP, tipografías y sus licencias. |
 | `docs/` | [Boceto inicial](docs/Boceto-TA05.pdf) y [árbol HTML de la portada](docs/Arbol-HTML-TA05.pdf). |
 
 ## Decisiones de diseño
+
+El boceto inicial situaba un ordenador junto al nombre. En la portada final, el gato mira Barcelona al atardecer y el ordenador pasa al apartado de formación. Un reloj muestra la hora de la ciudad. El botón de pausa detiene las animaciones y la web respeta la preferencia del sistema para reducir el movimiento. Las ilustraciones se sirven en WebP y las que quedan bajo la portada se cargan al acercarse a ellas.
 
 Todas las páginas comparten `header`, `nav`, `main` y `footer`. En la portada cada proyecto es un `article` y la formación se agrupa en un `aside`. Con una anchura máxima de 760 px, los proyectos se apilan y aparece un menú plegable. La navegación admite teclado y hay un enlace para saltar al contenido.
 
@@ -44,6 +50,8 @@ El formulario comprueba los datos antes de crear un borrador mediante `mailto:`.
 | Elegir tres discos con RAID 6 | Aviso de que se requieren al menos cuatro discos. |
 | Pulsar Preparar mensaje sin datos | Un aviso por campo y foco en el primer error. |
 
+En la calculadora de redes, cada segmento de la barra equivale a un bit. En el simulador RAID representa la capacidad equivalente de un disco. La leyenda reproduce el resultado en texto.
+
 El cálculo IPv4 cuenta direcciones según el prefijo, sin descontar bloques de uso especial. Un /31 se trata como enlace punto a punto y un /32 como dirección única. El simulador RAID trabaja con discos iguales, de 2 a 24 unidades, y muestra valores teóricos antes de formatear.
 
 ## Referencias y recursos
@@ -52,5 +60,6 @@ El cálculo IPv4 cuenta direcciones según el prefijo, sin descontar bloques de 
 - [RFC 3021, enlaces punto a punto con /31](https://www.rfc-editor.org/rfc/rfc3021).
 - [IBM, comparación de niveles RAID](https://www.ibm.com/docs/en/power6?topic=arrays-raid-level-summary).
 - DM Sans y Space Grotesk, bajo licencia SIL Open Font License. Las licencias se incluyen en `fonts/`.
-- Ilustraciones del ordenador, el switch y los discos generadas para este proyecto con IA. Se ha utilizado asistencia de IA para desarrollar el código, documentarlo y probarlo.
+- Pixel ASIX es una tipografía creada para los titulares del proyecto sobre una cuadrícula de píxeles.
+- Las cinco ilustraciones de Barcelona, el ordenador, los equipos de red, los discos y el buzón se generaron con IA para esta web. Se ha utilizado asistencia de IA para desarrollar el código, documentarlo y probarlo.
 

@@ -7,29 +7,33 @@
   <meta name="description" content="Portfolio de Joel Lázaro Gómez, estudiante de ASIX en el ITB. Prueba la calculadora IPv4 y el simulador RAID.">
   <title>Portfolio ASIX · Joel Lázaro Gómez</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/PixelASIX.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
 </head>
-<body>
+<body class="page-index">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html">
         <img src="img/logo.svg" width="36" height="36" alt="">
-        Joel Lázaro
+        <span>joel.sys</span>
       </a>
+      <div class="controls">
+        <button id="motion" class="icon-btn" type="button" aria-label="Pausar animaciones" title="Pausar animaciones"></button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Activar modo claro">
+          <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+        </button>
+        <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+        </button>
+      </div>
       <nav id="nav" aria-label="Navegación principal">
         <a href="index.html" aria-current="page">Inicio</a>
         <a href="proyectos.html">Proyectos</a>
         <a href="index.html#sobre-mi">Sobre mí</a>
         <a href="contacto.html">Contacto</a>
       </nav>
-      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
-        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
-      </button>
-      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
-      </button>
     </div>
   </header>
 
@@ -37,15 +41,16 @@
     <section class="hero" aria-labelledby="saludo">
       <div>
         <p class="eyebrow">Estudiante de ASIX</p>
-        <h1 id="saludo">Hola, soy <span>Joel Lázaro.</span></h1>
+        <h1 id="saludo">Joel Lázaro<span aria-hidden="true">_</span></h1>
         <p class="intro">Estudio Administración de Sistemas Informáticos en Red en el Institut Tecnològic de Barcelona.</p>
         <div class="actions">
           <a class="btn primary" href="proyectos.html"><img class="icon" src="img/folder.svg" alt="" width="20" height="20"> Ver proyectos</a>
           <a class="btn" href="contacto.html"><img class="icon" src="img/mail.svg" alt="" width="20" height="20"> Contacto</a>
         </div>
       </div>
-      <figure class="computer">
-        <img src="img/ordenador.webp" alt="Ordenador retro con una sonrisa azul de píxeles" width="1300" height="975" fetchpriority="high">
+      <figure class="skyline">
+        <img src="img/barcelona.webp" alt="Un gato contempla Barcelona al atardecer desde una azotea" width="1983" height="793" fetchpriority="high">
+        <figcaption>Barcelona <time id="clock" aria-label="Hora local de Barcelona"></time></figcaption>
       </figure>
     </section>
 
@@ -57,24 +62,24 @@
       <div class="cards">
         <article class="card redes" data-area="Redes">
           <a class="cover" href="ipv4.html" aria-label="Abrir Calculadora de subredes IPv4">
-            <img src="img/redes.webp" alt="Switch con dos cables de red azules" width="1300" height="650">
+            <img src="img/redes.webp" alt="Cables turquesa conectados a un switch de red" width="1200" height="600" loading="lazy">
           </a>
           <div class="summary">
             <p class="label">Redes</p>
             <h3><a href="ipv4.html">Calculadora de subredes IPv4</a></h3>
             <p>Averigua la dirección de red, el broadcast y el rango de hosts a partir de una IP y su prefijo.</p>
-            <a class="link" href="ipv4.html">Probar herramienta</a>
+            <a class="link" href="ipv4.html" aria-label="Ver Calculadora de subredes IPv4">Probar herramienta</a>
           </div>
         </article>
         <article class="card discos" data-area="Sistemas">
           <a class="cover" href="raid.html" aria-label="Abrir Simulador RAID">
-            <img src="img/discos.webp" alt="Tres discos duros apilados con un cable naranja" width="1300" height="650">
+            <img src="img/discos.webp" alt="Discos duros apilados bajo una lámpara naranja" width="1200" height="600" loading="lazy">
           </a>
           <div class="summary">
             <p class="label">Sistemas</p>
             <h3><a href="raid.html">Simulador RAID</a></h3>
             <p>Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.</p>
-            <a class="link" href="raid.html">Probar herramienta</a>
+            <a class="link" href="raid.html" aria-label="Ver Simulador RAID">Probar herramienta</a>
           </div>
         </article>
       </div>
@@ -83,10 +88,11 @@
     <section class="about" id="sobre-mi" aria-labelledby="bio">
       <div>
         <h2 id="bio">Sobre mí</h2>
-        <p>Soy Joel Lázaro Gómez. En ASIX estudio cómo se conectan los equipos y cómo se almacenan los datos. En este portfolio puedes probar qué cambia cuando amplías una subred o añades un disco a un servidor.</p>
+        <p>Soy Joel Lázaro Gómez. En ASIX hay dos preguntas que me sirven para poner a prueba lo que estudio. ¿Cuántos equipos caben en una subred? ¿Cuánto espacio queda al proteger un conjunto de discos? Las herramientas de esta web permiten probar ambas cosas cambiando los datos.</p>
         <a class="link" href="https://github.com/ITB2627LazaroJoel">Mi perfil de GitHub</a>
       </div>
       <aside aria-label="Formación">
+        <img src="img/ordenador.webp" width="1008" height="672" loading="lazy" alt="Un gato dormido en un escritorio frente a Barcelona">
         <h3>Formación</h3>
         <p>CFGS de Administración de Sistemas Informáticos en Red</p>
         <p>Institut Tecnològic de Barcelona</p>

@@ -7,30 +7,34 @@
   <meta name="description" content="Prepara un mensaje para Joel Lázaro Gómez sobre sus proyectos de ASIX.">
   <title>Contacto · Joel Lázaro Gómez</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/PixelASIX.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
   <script defer src="js/contacto.js"></script>
 </head>
-<body>
+<body class="page-contacto">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html">
         <img src="img/logo.svg" width="36" height="36" alt="">
-        Joel Lázaro
+        <span>joel.sys</span>
       </a>
+      <div class="controls">
+        <button id="motion" class="icon-btn" type="button" aria-label="Pausar animaciones" title="Pausar animaciones"></button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Activar modo claro">
+          <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+        </button>
+        <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+        </button>
+      </div>
       <nav id="nav" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="proyectos.html">Proyectos</a>
         <a href="index.html#sobre-mi">Sobre mí</a>
         <a href="contacto.html" aria-current="page">Contacto</a>
       </nav>
-      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
-        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
-      </button>
-      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
-      </button>
     </div>
   </header>
 
@@ -39,8 +43,9 @@
       <div>
         <p class="eyebrow">Contacto</p>
         <h1 id="contact-title">¿Hablamos?</h1>
-        <p>Si tienes alguna pregunta sobre los proyectos, puedes preparar tu mensaje aquí.</p>
+        <p>¿Te ha salido otro resultado en la calculadora o tienes una idea para el próximo proyecto? Escríbeme.</p>
         <a class="link" href="mailto:joel.lazaro.7ea@itb.cat">joel.lazaro.7ea@itb.cat</a><br><a class="link" href="https://github.com/ITB2627LazaroJoel">GitHub de Joel Lázaro</a>
+        <img class="post" src="img/correo.webp" width="720" height="900" alt="Gato sobre un buzón al anochecer en Barcelona">
       </div>
       <form id="contact" data-email="joel.lazaro.7ea@itb.cat">
         <label for="nombre">Nombre</label>

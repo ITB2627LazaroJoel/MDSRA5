@@ -7,30 +7,34 @@
   <meta name="description" content="Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.">
   <title>Simulador RAID · Joel Lázaro Gómez</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/PixelASIX.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
   <script defer src="js/raid.js"></script>
 </head>
-<body>
+<body class="page-raid">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html">
         <img src="img/logo.svg" width="36" height="36" alt="">
-        Joel Lázaro
+        <span>joel.sys</span>
       </a>
+      <div class="controls">
+        <button id="motion" class="icon-btn" type="button" aria-label="Pausar animaciones" title="Pausar animaciones"></button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Activar modo claro">
+          <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+        </button>
+        <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+          <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+        </button>
+      </div>
       <nav id="nav" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="proyectos.html" aria-current="page">Proyectos</a>
         <a href="index.html#sobre-mi">Sobre mí</a>
         <a href="contacto.html">Contacto</a>
       </nav>
-      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
-        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
-      </button>
-      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
-      </button>
     </div>
   </header>
 
@@ -42,7 +46,7 @@
           <h1>Simulador RAID</h1>
           <p>Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.</p>
         </div>
-        <img src="img/discos.webp" width="1300" height="650" alt="Tres discos duros apilados con un cable naranja">
+        <img src="img/discos.webp" width="1200" height="600" alt="Discos duros apilados bajo una lámpara naranja">
       </div>
       <section class="tool" aria-labelledby="calc">
         <form id="raid">
@@ -68,6 +72,8 @@
         </form>
         <div class="output" aria-live="polite" aria-atomic="true">
           <h2>Resultados</h2>
+          <div class="meter" aria-hidden="true"></div>
+          <p class="legend"></p>
           <dl>
             <div><dt>Capacidad bruta</dt><dd id="raw"></dd></div>
             <div><dt>Capacidad útil</dt><dd id="usable"></dd></div>
