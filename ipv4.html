@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joel Lázaro Gómez">
+  <meta name="description" content="Averigua la dirección de red, el broadcast y el rango de hosts a partir de una IP y su prefijo.">
+  <title>Calculadora de subredes IPv4 · Joel Lázaro Gómez</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/ipv4.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" width="36" height="36" alt="">
+        Joel Lázaro
+      </a>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="proyectos.html" aria-current="page">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
+        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+      </button>
+      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido">
+    <article class="detail">
+      <div class="detail-hero">
+        <div>
+          <a class="link" href="proyectos.html">Todos los proyectos</a>
+          <h1>Calculadora de subredes IPv4</h1>
+          <p>Averigua la dirección de red, el broadcast y el rango de hosts a partir de una IP y su prefijo.</p>
+        </div>
+        <img src="img/redes.webp" width="1300" height="650" alt="Switch con dos cables de red azules">
+      </div>
+      <section class="tool" aria-labelledby="calc">
+        <form id="ipv4">
+          <h2 id="calc">Datos de la subred</h2>
+          <label for="ip">Dirección IPv4</label>
+          <input id="ip" value="192.168.1.70" inputmode="decimal" maxlength="15" required aria-describedby="error">
+          <label for="prefix">Prefijo CIDR (0 a 32)</label>
+          <input type="number" id="prefix" value="26" min="0" max="32" required>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="btn primary">Calcular</button>
+        </form>
+        <div class="output" aria-live="polite" aria-atomic="true">
+          <h2>Resultados</h2>
+          <dl>
+            <div><dt>Red</dt><dd id="network"></dd></div>
+            <div><dt>Máscara</dt><dd id="mask"></dd></div>
+            <div><dt>Broadcast</dt><dd id="broadcast"></dd></div>
+            <div><dt>Primera IP</dt><dd id="first"></dd></div>
+            <div><dt>Última IP</dt><dd id="last"></dd></div>
+            <div><dt>Hosts utilizables</dt><dd id="hosts"></dd></div>
+          </dl>
+          <p id="note"></p>
+        </div>
+      </section>
+      <section class="explain">
+        <h2>Cómo funciona</h2>
+        <p>El prefijo indica cuántos de los 32 bits identifican la red. Con un /26 quedan 6 bits para los equipos. Cada bloque contiene 2⁶ = 64 direcciones.</p>
+        <p>La IP 192.168.1.70 está en el bloque que va de .64 a .127. Reservamos .64 para la red y .127 para broadcast. Quedan 62 direcciones para equipos, de .65 a .126.</p>
+        <p>Prueba el mismo ejemplo con /24. El bloque aumenta a 256 direcciones y quedan 254 para equipos. Los prefijos /31 y /32 tienen un tratamiento especial.</p>
+        <a class="link" href="raid.html">Probar el simulador RAID</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Joel Lázaro Gómez</p>
+      <div><a href="https://github.com/ITB2627LazaroJoel">GitHub</a> <a href="contacto.html">Contacto</a></div>
+    </div>
+  </footer>
+</body>
+</html>

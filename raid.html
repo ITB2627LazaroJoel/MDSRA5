@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joel Lázaro Gómez">
+  <meta name="description" content="Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.">
+  <title>Simulador RAID · Joel Lázaro Gómez</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/raid.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" width="36" height="36" alt="">
+        Joel Lázaro
+      </a>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="proyectos.html" aria-current="page">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
+        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+      </button>
+      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido">
+    <article class="detail">
+      <div class="detail-hero">
+        <div>
+          <a class="link" href="proyectos.html">Todos los proyectos</a>
+          <h1>Simulador RAID</h1>
+          <p>Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.</p>
+        </div>
+        <img src="img/discos.webp" width="1300" height="650" alt="Tres discos duros apilados con un cable naranja">
+      </div>
+      <section class="tool" aria-labelledby="calc">
+        <form id="raid">
+          <h2 id="calc">Configuración de discos</h2>
+          <label for="level">Nivel RAID</label>
+          <select id="level">
+            <option value="0">RAID 0</option>
+            <option value="5" selected>RAID 5</option>
+            <option value="6">RAID 6</option>
+          </select>
+          <div class="pair">
+            <div>
+              <label for="disks">Discos (2 a 24)</label>
+              <input id="disks" type="number" value="4" min="2" max="24" required aria-describedby="error">
+            </div>
+            <div>
+              <label for="size">TB por disco</label>
+              <input id="size" type="number" value="2" min="0.01" max="100" step="0.01" required>
+            </div>
+          </div>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="btn primary">Calcular</button>
+        </form>
+        <div class="output" aria-live="polite" aria-atomic="true">
+          <h2>Resultados</h2>
+          <dl>
+            <div><dt>Capacidad bruta</dt><dd id="raw"></dd></div>
+            <div><dt>Capacidad útil</dt><dd id="usable"></dd></div>
+            <div><dt>Paridad</dt><dd id="parity"></dd></div>
+            <div><dt>Fallos tolerados</dt><dd id="failures"></dd></div>
+            <div><dt>Espacio útil</dt><dd id="share"></dd></div>
+          </dl>
+          <p id="note"></p>
+        </div>
+      </section>
+      <section class="explain">
+        <h2>Cómo funciona</h2>
+        <p>El simulador supone discos idénticos y calcula la capacidad teórica antes de formatear. RAID 0 reparte los datos sin paridad. Si falla un disco, se puede perder todo el conjunto.</p>
+        <p>RAID 5 dedica el equivalente de un disco a la paridad y tolera un fallo. RAID 6 dedica el equivalente de dos discos y tolera dos fallos. La paridad se distribuye entre las unidades.</p>
+        <p>Con cuatro discos de 2 TB, RAID 5 ofrece 6 TB útiles y RAID 6 ofrece 4 TB. Ambos requieren copias de seguridad para recuperar, por ejemplo, un archivo que se haya borrado por error.</p>
+        <a class="link" href="ipv4.html">Probar la calculadora IPv4</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Joel Lázaro Gómez</p>
+      <div><a href="https://github.com/ITB2627LazaroJoel">GitHub</a> <a href="contacto.html">Contacto</a></div>
+    </div>
+  </footer>
+</body>
+</html>

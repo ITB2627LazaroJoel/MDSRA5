@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joel Lázaro Gómez">
+  <meta name="description" content="Catálogo de proyectos de ASIX de redes, sistemas y desarrollo web.">
+  <title>Proyectos · Joel Lázaro Gómez</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" width="36" height="36" alt="">
+        Joel Lázaro
+      </a>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="proyectos.html" aria-current="page">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
+        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+      </button>
+      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido">
+    <section class="catalog" aria-labelledby="lista">
+      <p class="eyebrow">Portfolio ASIX</p>
+      <h1 id="lista">Proyectos</h1>
+      <div class="filters" role="group" aria-label="Filtrar por área">
+        <button type="button" aria-pressed="true">Todos</button>
+        <button type="button" aria-pressed="false">Redes</button>
+        <button type="button" aria-pressed="false">Sistemas</button>
+        <button type="button" aria-pressed="false">Web</button>
+      </div>
+      <p id="count" class="sr" role="status"></p>
+      <div class="list">
+        <article class="card redes" data-area="Redes">
+          <a class="cover" href="ipv4.html" aria-label="Abrir Calculadora de subredes IPv4">
+            <img src="img/redes.webp" alt="Switch con dos cables de red azules" width="1300" height="650">
+          </a>
+          <div class="summary">
+            <p class="label">Redes</p>
+            <h2><a href="ipv4.html">Calculadora de subredes IPv4</a></h2>
+            <p>Averigua la dirección de red, el broadcast y el rango de hosts a partir de una IP y su prefijo.</p>
+            <a class="link" href="ipv4.html">Probar herramienta</a>
+          </div>
+        </article>
+        <article class="card discos" data-area="Sistemas">
+          <a class="cover" href="raid.html" aria-label="Abrir Simulador RAID">
+            <img src="img/discos.webp" alt="Tres discos duros apilados con un cable naranja" width="1300" height="650">
+          </a>
+          <div class="summary">
+            <p class="label">Sistemas</p>
+            <h2><a href="raid.html">Simulador RAID</a></h2>
+            <p>Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.</p>
+            <a class="link" href="raid.html">Probar herramienta</a>
+          </div>
+        </article>
+        <article class="card ordenador" data-area="Web">
+          <a class="cover" href="index.html" aria-label="Abrir Portfolio personal">
+            <img src="img/ordenador.webp" alt="Ordenador retro con una sonrisa en la pantalla" width="1300" height="975">
+          </a>
+          <div class="summary">
+            <p class="label">Web</p>
+            <h2><a href="index.html">Portfolio personal</a></h2>
+            <p>Explora esta web y prueba el menú móvil, el cambio de tema y los filtros de proyectos.</p>
+            <a class="link" href="index.html">Ver portada</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Joel Lázaro Gómez</p>
+      <div><a href="https://github.com/ITB2627LazaroJoel">GitHub</a> <a href="contacto.html">Contacto</a></div>
+    </div>
+  </footer>
+</body>
+</html>

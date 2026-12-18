@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joel Lázaro Gómez">
+  <meta name="description" content="Portfolio de Joel Lázaro Gómez, estudiante de ASIX en el ITB. Prueba la calculadora IPv4 y el simulador RAID.">
+  <title>Portfolio ASIX · Joel Lázaro Gómez</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" width="36" height="36" alt="">
+        Joel Lázaro
+      </a>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Activar modo oscuro">
+        <img class="icon" src="img/moon.svg" alt="" width="20" height="20"><img class="icon" src="img/sun.svg" alt="" width="20" height="20">
+      </button>
+      <button id="menu" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <img class="icon" src="img/menu.svg" alt="" width="20" height="20"><img class="icon" src="img/close.svg" alt="" width="20" height="20">
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido">
+    <section class="hero" aria-labelledby="saludo">
+      <div>
+        <p class="eyebrow">Estudiante de ASIX</p>
+        <h1 id="saludo">Hola, soy <span>Joel Lázaro.</span></h1>
+        <p class="intro">Estudio Administración de Sistemas Informáticos en Red en el Institut Tecnològic de Barcelona.</p>
+        <div class="actions">
+          <a class="btn primary" href="proyectos.html"><img class="icon" src="img/folder.svg" alt="" width="20" height="20"> Ver proyectos</a>
+          <a class="btn" href="contacto.html"><img class="icon" src="img/mail.svg" alt="" width="20" height="20"> Contacto</a>
+        </div>
+      </div>
+      <figure class="computer">
+        <img src="img/ordenador.webp" alt="Ordenador retro con una sonrisa azul de píxeles" width="1300" height="975" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="featured" aria-labelledby="destacados">
+      <div class="section-title">
+        <h2 id="destacados">Proyectos destacados</h2>
+        <a class="link" href="proyectos.html">Ver todos</a>
+      </div>
+      <div class="cards">
+        <article class="card redes" data-area="Redes">
+          <a class="cover" href="ipv4.html" aria-label="Abrir Calculadora de subredes IPv4">
+            <img src="img/redes.webp" alt="Switch con dos cables de red azules" width="1300" height="650">
+          </a>
+          <div class="summary">
+            <p class="label">Redes</p>
+            <h3><a href="ipv4.html">Calculadora de subredes IPv4</a></h3>
+            <p>Averigua la dirección de red, el broadcast y el rango de hosts a partir de una IP y su prefijo.</p>
+            <a class="link" href="ipv4.html">Probar herramienta</a>
+          </div>
+        </article>
+        <article class="card discos" data-area="Sistemas">
+          <a class="cover" href="raid.html" aria-label="Abrir Simulador RAID">
+            <img src="img/discos.webp" alt="Tres discos duros apilados con un cable naranja" width="1300" height="650">
+          </a>
+          <div class="summary">
+            <p class="label">Sistemas</p>
+            <h3><a href="raid.html">Simulador RAID</a></h3>
+            <p>Compara la capacidad útil y la tolerancia a fallos de varios discos con RAID 0, 5 y 6.</p>
+            <a class="link" href="raid.html">Probar herramienta</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="sobre-mi" aria-labelledby="bio">
+      <div>
+        <h2 id="bio">Sobre mí</h2>
+        <p>Soy Joel Lázaro Gómez. En ASIX estudio cómo se conectan los equipos y cómo se almacenan los datos. En este portfolio puedes probar qué cambia cuando amplías una subred o añades un disco a un servidor.</p>
+        <a class="link" href="https://github.com/ITB2627LazaroJoel">Mi perfil de GitHub</a>
+      </div>
+      <aside aria-label="Formación">
+        <h3>Formación</h3>
+        <p>CFGS de Administración de Sistemas Informáticos en Red</p>
+        <p>Institut Tecnològic de Barcelona</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© 2026 Joel Lázaro Gómez</p>
+      <div><a href="https://github.com/ITB2627LazaroJoel">GitHub</a> <a href="contacto.html">Contacto</a></div>
+    </div>
+  </footer>
+</body>
+</html>
