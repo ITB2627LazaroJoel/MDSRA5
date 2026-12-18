@@ -46,6 +46,8 @@ function actualizar() {
     return;
   }
   error.textContent = '';
+  const bits = prefijo.valueAsNumber;
+  dibujarBarra(32, bits, bits + ' bits de red y ' + (32 - bits) + ' de host');
   for (const [id, valor] of Object.entries(datos)) {
     document.getElementById(id).textContent = valor;
   }

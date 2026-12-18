@@ -14,7 +14,7 @@ function validar(campo) {
   let error = '';
   if (campo === nombre && (valor.length < 2 || !/\p{L}/u.test(valor))) {
     error = 'Indica tu nombre con al menos dos caracteres y alguna letra.';
-  } else if (campo === correo && (!campo.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(valor))) {
+  } else if (campo === correo && (!campo.validity.valid || /^\.|\.\.|\.@/.test(valor) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(valor))) {
     error = 'Usa una dirección válida, por ejemplo nombre@dominio.es.';
   } else if (campo === mensaje && valor.length < 10) {
     error = 'Escribe un mensaje de al menos 10 caracteres.';

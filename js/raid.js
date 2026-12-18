@@ -34,6 +34,9 @@ function actualizar() {
     return;
   }
   error.textContent = '';
+  const cantidad = unidades.valueAsNumber;
+  const utiles = cantidad - { 0: 0, 5: 1, 6: 2 }[nivel];
+  dibujarBarra(cantidad, utiles, 'Espacio útil equivalente a ' + utiles + ' de ' + cantidad + ' discos');
   for (const [id, valor] of Object.entries(datos)) {
     document.getElementById(id).textContent = valor;
   }
